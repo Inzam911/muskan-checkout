@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>চেকআউট — মুসকান এরাবিক একাডেমি</title>
+<meta name="theme-color" content="#003B2E">
+<style>
+@font-face{font-family:Kalpurush;src:url(fonts/Kalpurush.ttf) format("truetype");font-display:swap}
+@font-face{font-family:AlQalam;src:url(fonts/AlQalam.ttf) format("truetype");font-display:swap}
+:root{
+  --primary:#005441;--primary-deep:#003B2E;--primary-soft:#E3F1EB;
+  --gold:#B08A2E;--gold-bright:#E8C766;--gold-soft:#F6EBD0;--gold-text:#6B5210;
+  --bg:#FAF8F1;--cream:#F7F1E3;--surface:#fff;--border:#E4DCCB;
+  --text:#1C1B18;--muted:#5E5A50;--danger:#A63A2A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Kalpurush,"Noto Sans Bengali",sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.ar{font-family:AlQalam,serif;direction:rtl}
+
+/* top */
+.preview{background:var(--gold-soft);color:var(--gold-text);font-size:14px;text-align:center;padding:5px 12px;border-bottom:1px solid #EBDDB5}
+header{background:var(--primary-deep);color:#F7F1E3;border-bottom:3px solid var(--gold)}
+header .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{width:38px;height:38px;border-radius:10px;background:var(--gold-bright);color:var(--primary-deep);display:grid;place-items:center;font-family:AlQalam,serif;font-size:24px;line-height:1}
+.brand b{font-weight:400;font-size:19px;display:block;line-height:1.2}
+.brand small{color:var(--gold-bright);font-size:13px}
+.secure{font-size:14px;color:#CFE3DA;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.secure svg{width:16px;height:16px}
+
+/* steps */
+.steps{max-width:1080px;margin:22px auto 0;padding:0 20px;display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+.steps span{display:flex;align-items:center;gap:6px}
+.steps i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--border);background:var(--surface);font-size:13px}
+.steps .on{color:var(--primary)}.steps .on i{background:var(--primary);border-color:var(--primary);color:#fff}
+.steps .done i{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--primary)}
+.steps hr{flex:1;border:0;border-top:1.5px dashed var(--border);margin:0;min-width:16px}
+
+/* layout */
+main{max-width:1080px;margin:18px auto 40px;padding:0 20px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+.card+.card{margin-top:16px}
+h2{margin:0 0 4px;font-size:21px;font-weight:400;color:var(--primary);display:flex;align-items:center;gap:10px}
+h2 .n{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{margin:0 0 14px;color:var(--muted);font-size:15px}
+
+/* summary */
+aside{position:sticky;top:16px}
+.sum{padding:0;overflow:hidden}
+.sum .head{background:linear-gradient(150deg,var(--primary-deep),var(--primary));color:#fff;padding:18px 22px}
+.sum .kind{display:inline-block;background:rgba(232,199,102,.18);color:var(--gold-bright);border:1px solid rgba(232,199,102,.45);border-radius:6px;font-size:13px;padding:1px 9px}
+.sum h1{margin:8px 0 2px;font-size:23px;font-weight:400;line-height:1.3}
+.sum .sub{margin:0;color:#CFE3DA;font-size:15px}
+.sum .pic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--border)}
+.sum .body{padding:16px 22px 20px}
+.gets{list-style:none;margin:0 0 14px;padding:0;font-size:15.5px}
+.gets li{display:flex;gap:9px;padding:4px 0;align-items:flex-start}
+.gets li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--primary-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.4' fill='none' stroke='%23005441' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.lines{border-top:1px dashed var(--border);padding-top:12px;font-size:16px}
+.lines div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.lines .off{color:var(--primary)}
+.lines .was s{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border);margin-top:10px;padding-top:12px}
+.total b{font-weight:400;font-size:28px;color:var(--primary-deep)}
+.save{display:inline-block;margin-top:8px;background:var(--gold-soft);color:var(--gold-text);border-radius:6px;padding:2px 10px;font-size:14px}
+.trust{display:grid;gap:6px;margin-top:14px;font-size:14px;color:var(--muted)}
+.trust span{display:flex;gap:8px;align-items:center}
+.trust svg{width:16px;height:16px;flex:none;color:var(--gold)}
+
+/* choices */
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:center;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
+.opt:hover{border-color:#cfc3a8}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #c9bfa8;display:grid;place-items:center}
+.opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary);transform:scale(0);transition:transform .15s}
+.opt.on{border-color:var(--primary);background:#F6FBF8}
+.opt.on .dot{border-color:var(--primary)}.opt.on .dot::after{transform:scale(1)}
+.opt .t{flex:1;min-width:0}
+.opt .t b{font-weight:400;display:block;line-height:1.35}
+.opt .t small{color:var(--muted);font-size:14px}
+.opt .p{text-align:right;white-space:nowrap}
+.opt .p b{font-weight:400;font-size:19px;color:var(--primary-deep);display:block;line-height:1.2}
+.opt .p s{color:var(--muted);font-size:14px}
+.opt .tag{position:absolute;top:-10px;right:14px;background:var(--gold);color:#fff;font-size:12px;border-radius:5px;padding:0 8px;line-height:20px}
+.seg{display:inline-flex;background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;padding:5px 14px;border-radius:7px;cursor:pointer;font-size:15px;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* form */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.grid .wide{grid-column:1/-1}
+label.f{display:block;font-size:15px;color:var(--muted)}
+label.f span{display:block;margin-bottom:4px}
+label.f em{color:var(--danger);font-style:normal}
+.inp{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;background:#FFFEFB;outline:none;transition:border-color .15s,box-shadow .15s;font-size:16.5px}
+.inp:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,84,65,.12)}
+.inp.bad{border-color:var(--danger)}
+.err{display:none;color:var(--danger);font-size:13.5px;margin-top:3px}
+.bad+.err{display:block}
+
+/* pay */
+.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.m{border:1.5px solid var(--border);border-radius:10px;background:var(--surface);padding:9px 6px;cursor:pointer;text-align:center;font-size:15px;line-height:1.3}
+.m i{display:block;margin:0 auto 4px;width:30px;height:30px;border-radius:8px;font-style:normal;color:#fff;display:grid;place-items:center;font-size:14px}
+.m.on{border-color:var(--primary);background:#F6FBF8;color:var(--primary)}
+.howto{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.howto ol{margin:0;padding-left:22px;font-size:15.5px}
+.howto li{padding:2px 0}
+.copy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:1px 6px 1px 10px;font-size:16px;vertical-align:middle;margin:0 2px}
+.copy button{border:0;background:var(--primary-soft);color:var(--primary);border-radius:6px;font-size:13px;padding:1px 8px;cursor:pointer}
+.amount{color:var(--primary-deep)}
+
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted);margin:16px 0 0;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:4px;accent-color:var(--primary)}
+.go{margin-top:16px;width:100%;border:0;border-radius:12px;background:var(--primary);color:#fff;padding:14px 18px;font-size:19px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(0,59,46,.18);transition:background .15s,transform .1s}
+.go:hover{background:var(--primary-deep)}.go:active{transform:translateY(1px)}
+.go small{color:var(--gold-bright);font-size:17px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+
+/* thanks */
+.thanks{display:none;max-width:640px;margin:34px auto 50px;padding:0 20px;text-align:center}
+.thanks .card{padding:32px 26px 26px}
+.ok{width:84px;height:84px;margin:0 auto 6px}
+.ok circle{stroke:var(--primary);stroke-width:4;fill:var(--primary-soft);stroke-dasharray:252;stroke-dashoffset:252;animation:draw .7s ease-out forwards}
+.ok path{stroke:var(--primary);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .45s .6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.thanks .salam{font-family:AlQalam,serif;font-size:30px;color:var(--gold);margin:4px 0 0;line-height:1.5}
+.thanks h1{font-weight:400;color:var(--primary);font-size:27px;margin:2px 0 6px}
+.thanks p.lead{color:var(--muted);margin:0 auto 18px;max-width:460px}
+.receipt{text-align:left;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:15.5px}
+.receipt div{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-bottom:1px solid var(--border)}
+.receipt div:nth-child(even){background:var(--cream)}
+.receipt div:last-child{border-bottom:0}
+.receipt span{color:var(--muted)}
+.receipt b{font-weight:400;text-align:right}
+.next{text-align:left;margin:18px 0 0;display:grid;gap:10px}
+.next div{display:flex;gap:12px;align-items:flex-start}
+.next i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold-text);display:grid;place-items:center;font-size:14px;margin-top:1px}
+.dua{margin-top:20px;background:var(--primary-deep);color:#F7F1E3;border-radius:12px;padding:14px 18px;font-size:15.5px}
+.dua .ar{color:var(--gold-bright);font-size:22px;display:block}
+.again{display:inline-block;margin-top:18px;color:var(--primary);font-size:15.5px}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 30px}
+
+@media (max-width:860px){
+  main{grid-template-columns:1fr}
+  aside{position:static;order:-1}
+  .sum .pic{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  header .in{padding:10px 14px}
+  .secure span{display:none}
+  .steps{padding:0 14px;font-size:13.5px;gap:6px}
+  .steps .lbl{display:none}.steps .on .lbl{display:inline}
+  main{padding:0 12px;gap:14px;margin-top:14px}
+  .card{padding:18px 16px}
+  .grid{grid-template-columns:1fr}
+  .methods{grid-template-columns:repeat(2,1fr)}
+  .opt{padding:12px}
+  .opt .p b{font-size:17px}
+  .total b{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<div class="preview">ডিজাইন প্রিভিউ — দাম ও পেমেন্ট নম্বর নমুনা, এখান থেকে অর্ডার জমা হয় না</div>
+
+<header>
+  <div class="in">
+    <a class="brand" href="https://muskanarabic.com/">
+      <span class="mark" aria-hidden="true">م</span>
+      <span><b>মুসকান এরাবিক একাডেমি</b><small>নিরাপদ চেকআউট</small></span>
+    </a>
+    <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>তথ্য সুরক্ষিত থাকে</span></div>
+  </div>
+</header>
+
+<div id="checkout">
+  <nav class="steps" aria-label="ধাপ">
+    <span class="on" id="s1"><i>১</i><span class="lbl">প্ল্যান</span></span><hr>
+    <span id="s2"><i>২</i><span class="lbl">আপনার তথ্য</span></span><hr>
+    <span id="s3"><i>৩</i><span class="lbl">পেমেন্ট</span></span>
+  </nav>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="card" id="planCard">
+        <h2><span class="n">১</span>প্ল্যান বেছে নিন</h2>
+        <p class="hint" id="planHint"></p>
+        <div class="seg" role="tablist" aria-label="কোথা থেকে কিনছেন">
+          <button type="button" class="on" data-cur="bd">বাংলাদেশ থেকে</button>
+          <button type="button" data-cur="intl">বিদেশ থেকে</button>
+        </div>
+        <div class="opts" id="plans"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">২</span>আপনার তথ্য</h2>
+        <p class="hint">এই নম্বরে হোয়াটসঅ্যাপে অ্যাক্সেস ও রসিদ পাঠানো হবে।</p>
+        <div class="grid">
+          <label class="f wide"><span>পূর্ণ নাম <em>*</em></span><input class="inp" name="name" autocomplete="name" required><div class="err">নাম লিখুন।</div></label>
+          <label class="f"><span>মোবাইল (হোয়াটসঅ্যাপ) <em>*</em></span><input class="inp" name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required><div class="err">সঠিক মোবাইল নম্বর দিন।</div></label>
+          <label class="f"><span>ইমেইল (ঐচ্ছিক)</span><input class="inp" name="email" type="email" autocomplete="email"><div class="err">সঠিক ইমেইল দিন।</div></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">৩</span>পেমেন্ট করুন</h2>
+        <p class="hint">নিচের যেকোনো মাধ্যমে টাকা পাঠিয়ে ট্রানজেকশন আইডি লিখুন।</p>
+        <div class="methods" id="methods"></div>
+        <div class="howto" id="howto"></div>
+        <div class="grid">
+          <label class="f"><span id="fromLbl">যে নম্বর থেকে পাঠিয়েছেন <em>*</em></span><input class="inp" name="from" inputmode="tel" required><div class="err">যে নম্বর বা অ্যাকাউন্ট থেকে পাঠিয়েছেন সেটা দিন।</div></label>
+          <label class="f"><span>ট্রানজেকশন আইডি <em>*</em></span><input class="inp" name="trx" autocapitalize="characters" placeholder="যেমন 9KX3B7QH2M" required><div class="err">ট্রানজেকশন আইডি দিন (কমপক্ষে ৬ অক্ষর)।</div></label>
+        </div>
+        <label class="agree"><input type="checkbox" name="agree" required><span>আমি <a href="https://muskanarabic.com/">শর্তাবলি ও রিফান্ড নীতি</a> পড়েছি এবং মেনে নিচ্ছি।</span></label>
+        <div class="err" id="agreeErr">শর্তাবলিতে সম্মতি দিন।</div>
+        <button class="go" type="submit">অর্ডার নিশ্চিত করুন <small id="goPrice"></small></button>
+        <p class="note">যাচাইয়ের পর সাধারণত ২৪ ঘণ্টার মধ্যে অ্যাক্সেস চালু হয়।</p>
+      </section>
+    </form>
+
+    <aside>
+      <div class="card sum">
+        <div class="head">
+          <span class="kind" id="kind"></span>
+          <h1 id="title"></h1>
+          <p class="sub" id="sub"></p>
+        </div>
+        <img class="pic" id="pic" alt="" hidden>
+        <div class="body">
+          <ul class="gets" id="gets"></ul>
+          <div class="lines" id="lines"></div>
+          <div class="total"><span>মোট</span><b id="total"></b></div>
+          <span class="save" id="save" hidden></span>
+          <div class="trust">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>প্রতিটি পেমেন্ট হাতে যাচাই করা হয়</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>৭ দিনের মধ্যে সমস্যা হলে রিফান্ড</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>হোয়াটসঅ্যাপে সরাসরি সহায়তা</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<section class="thanks" id="thanks" aria-live="polite">
+  <div class="card">
+    <svg class="ok" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40"/><path d="M27 46l12 12 25-26"/></svg>
+    <p class="salam" lang="ar">جزاكم الله خيرًا</p>
+    <h1 id="tTitle">আপনার অর্ডার পেয়েছি</h1>
+    <p class="lead" id="tLead"></p>
+    <div class="receipt" id="receipt"></div>
+    <div class="next" id="next"></div>
+    <div class="dua"><span class="ar" lang="ar">بارك الله فيكم</span>আল্লাহ আপনার শেখায় বরকত দিন — মুসকান এরাবিক একাডেমি পরিবারে আপনাকে স্বাগতম।</div>
+    <a class="again" href="" id="again">← চেকআউটে ফিরে যান</a>
+  </div>
+</section>
+
+<footer>© মুসকান এরাবিক একাডেমি · <a href="https://muskanarabic.com/">muskanarabic.com</a></footer>
+
+<script>
+// ---- Products. Change prices, numbers and texts here. ----
+// Prices: bd in taka, intl in US dollars. was = price before the offer.
+const PRODUCTS = {
+  prebook: {
+    kind: 'প্রি-বুক', title: 'মুবীন অ্যাপ — প্রিমিয়াম', sub: 'আরবি শেখা ও ইসলামি জ্ঞানের অ্যাপ', pic: 'img/mubeen.jpg',
+    hint: 'লঞ্চের আগের বিশেষ দাম — লঞ্চের পর রেগুলার দাম প্রযোজ্য।',
+    gets: ['আরবি আলাপন — পূর্ণ ১০ খণ্ড', 'গল্পে গল্পে আরবি — পূর্ণ ১০ খণ্ড', 'পুরো লাইব্রেরি ও অভিধান', 'ফ্ল্যাশকার্ড, কুইজ ও পাঠ্যবই', 'বিজ্ঞাপনমুক্ত, অফলাইনে পড়া'],
+    plans: [
+      {id: 'year', name: 'বাৎসরিক', note: '১ বছর প্রিমিয়াম', bd: 1499, bdWas: 2999, intl: 24.99, intlWas: 39.99, tag: 'সবচেয়ে জনপ্রিয়'},
+      {id: 'life', name: 'ফাউন্ডিং লাইফটাইম', note: 'একবার পেমেন্টে আজীবন', bd: 4999, intl: 79.99},
+    ],
+  },
+  quran: {
+    kind: 'কোর্স', title: 'কোরআন শিক্ষা কোর্স', sub: 'শুরু থেকে সহীহ তিলাওয়াত — তাজবিদসহ',
+    hint: 'লাইভ ক্লাস, রেকর্ডিং আর শিক্ষকের সরাসরি সংশোধন।',
+    gets: ['৬৬টি ক্লাস, ৫ লেভেল', 'মাখরাজ ও তাজবিদ হাতে-কলমে', 'প্রতিটি ক্লাসের রেকর্ডিং', 'তিলাওয়াত শুনে শিক্ষকের সংশোধন', 'কোর্স শেষে সার্টিফিকেট'],
+    plans: [
+      {id: 'full', name: 'পুরো কোর্স', note: 'এককালীন পেমেন্ট', bd: 3000, bdWas: 4500, intl: 40, tag: 'সাশ্রয়ী'},
+      {id: 'month', name: 'মাসিক', note: 'প্রতি মাসে পেমেন্ট', bd: 1000, intl: 12},
+    ],
+  },
+  arabic: {
+    kind: 'কোর্স', title: 'আরবি ভাষা শিক্ষা কোর্স', sub: 'কথা বলা, পড়া ও বোঝা — ধাপে ধাপে',
+    hint: 'আরবি আলাপন বই ধরে লাইভ ক্লাস ও অনুশীলন।',
+    gets: ['লাইভ ক্লাস ও রেকর্ডিং', 'আরবি আলাপন বইয়ের পিডিএফ', 'নাহু-সরফের সহজ পাঠ', 'সাপ্তাহিক কথা বলার অনুশীলন', 'কোর্স শেষে সার্টিফিকেট'],
+    plans: [
+      {id: 'full', name: 'পুরো কোর্স', note: 'এককালীন পেমেন্ট', bd: 4000, bdWas: 6000, intl: 50, tag: 'সাশ্রয়ী'},
+      {id: 'month', name: 'মাসিক', note: 'প্রতি মাসে পেমেন্ট', bd: 1200, intl: 15},
+    ],
+  },
+  ebook: {
+    kind: 'ই-বুক', title: 'আরবি আলাপন — ই-বুক', sub: 'পিডিএফ, সাথে সাথে ডাউনলোড',
+    hint: 'পেমেন্ট যাচাইয়ের পর ডাউনলোড লিংক হোয়াটসঅ্যাপ ও ইমেইলে যাবে।',
+    gets: ['উচ্চমানের পিডিএফ', 'মোবাইল ও কম্পিউটারে পড়া যায়', 'আজীবন ডাউনলোড'],
+    plans: [
+      {id: 'one', name: 'একটি খণ্ড', note: 'যেকোনো একটি খণ্ড', bd: 150, intl: 3},
+      {id: 'set', name: 'পুরো সেট (১০ খণ্ড)', note: 'সব খণ্ড একসাথে', bd: 990, bdWas: 1500, intl: 15, tag: 'সাশ্রয়ী'},
+    ],
+  },
+};
+// Payment ways. Numbers are samples: put the academy's real ones here.
+const METHODS = {
+  bd: [
+    {id: 'bkash', name: 'বিকাশ', color: '#E2136E', short: 'b', to: '01XXXXXXXXX', how: 'Send Money'},
+    {id: 'nagad', name: 'নগদ', color: '#EC1C24', short: 'n', to: '01XXXXXXXXX', how: 'Send Money'},
+    {id: 'rocket', name: 'রকেট', color: '#8C3494', short: 'r', to: '01XXXXXXXXX-X', how: 'Send Money'},
+    {id: 'bank', name: 'ব্যাংক', color: '#005441', short: '৳', to: 'অ্যাকাউন্ট নম্বর XXXX', how: 'ট্রান্সফার'},
+  ],
+  intl: [
+    {id: 'wise', name: 'Wise', color: '#2F5711', short: 'W', to: 'payments@example.com', how: 'Send'},
+    {id: 'remit', name: 'রেমিট্যান্স', color: '#B08A2E', short: '↗', to: 'বিকাশ 01XXXXXXXXX', how: 'রেমিট্যান্স'},
+    {id: 'paypal', name: 'PayPal', color: '#1C4E9E', short: 'P', to: 'payments@example.com', how: 'Send'},
+    {id: 'card', name: 'কার্ড', color: '#3A3A3A', short: '▭', to: 'লিংক হোয়াটসঅ্যাপে পাঠানো হবে', how: 'কার্ড'},
+  ],
+};
+
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const money = (v, cur) => cur === 'bd' ? '৳' + bn(v.toLocaleString('en-IN')) : '$' + v.toFixed(2);
+const $ = s => document.querySelector(s);
+const key = new URLSearchParams(location.search).get('item') || 'prebook';
+const P = PRODUCTS[key] || PRODUCTS.prebook;
+let cur = 'bd', plan = P.plans[0], method = METHODS.bd[0];
+
+function render() {
+  $('#kind').textContent = P.kind; $('#title').textContent = P.title; $('#sub').textContent = P.sub;
+  $('#planHint').textContent = P.hint;
+  if (P.pic) { $('#pic').src = P.pic; $('#pic').hidden = false; }
+  $('#gets').innerHTML = P.gets.map(g => `<li>${g}</li>`).join('');
+  $('#plans').innerHTML = P.plans.map(p => {
+    const was = cur === 'bd' ? p.bdWas : p.intlWas;
+    return `<label class="opt${p === plan ? ' on' : ''}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+      <input type="radio" name="plan" value="${p.id}" ${p === plan ? 'checked' : ''}><span class="dot"></span>
+      <span class="t"><b>${p.name}</b><small>${p.note}</small></span>
+      <span class="p"><b>${money(p[cur], cur)}</b>${was ? `<s>${money(was, cur)}</s>` : ''}</span></label>`;
+  }).join('');
+  document.querySelectorAll('#plans input').forEach(i => i.onchange = () => { plan = P.plans.find(p => p.id === i.value); render(); });
+  $('#methods').innerHTML = METHODS[cur].map(m => `<button type="button" class="m${m === method ? ' on' : ''}" data-id="${m.id}"><i style="background:${m.color}">${m.short}</i>${m.name}</button>`).join('');
+  document.querySelectorAll('#methods .m').forEach(b => b.onclick = () => { method = METHODS[cur].find(m => m.id === b.dataset.id); render(); });
+  const price = plan[cur], was = cur === 'bd' ? plan.bdWas : plan.intlWas;
+  $('#howto').innerHTML = `<ol>
+    <li>${method.name} থেকে <b>${method.how}</b> করুন এই ঠিকানায়: <span class="copy"><span id="to">${method.to}</span><button type="button" id="cp">কপি</button></span></li>
+    <li>টাকার পরিমাণ: <b class="amount">${money(price, cur)}</b></li>
+    <li>রেফারেন্সে আপনার নাম লিখুন, তারপর ট্রানজেকশন আইডি নিচে দিন।</li></ol>`;
+  $('#cp').onclick = () => { navigator.clipboard?.writeText(method.to); $('#cp').textContent = 'কপি হয়েছে'; };
+  $('#fromLbl').innerHTML = (cur === 'bd' ? 'যে নম্বর থেকে পাঠিয়েছেন' : 'যে অ্যাকাউন্ট/ইমেইল থেকে পাঠিয়েছেন') + ' <em>*</em>';
+  $('#lines').innerHTML = `<div><span>${plan.name}</span><span class="${was ? 'was' : ''}">${was ? `<s>${money(was, cur)}</s>` : money(price, cur)}</span></div>` +
+    (was ? `<div class="off"><span>বিশেষ ছাড়</span><span>− ${money(+(was - price).toFixed(2), cur)}</span></div>` : '');
+  $('#total').textContent = money(price, cur);
+  $('#goPrice').textContent = '· ' + money(price, cur);
+  const save = $('#save'); save.hidden = !was;
+  if (was) save.textContent = `আপনি বাঁচাচ্ছেন ${money(+(was - price).toFixed(2), cur)} (${bn(Math.round((1 - price / was) * 100))}%)`;
+}
+
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  cur = b.dataset.cur; method = METHODS[cur][0];
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+
+// Steps light up as the buyer goes down the form.
+const form = $('#form');
+form.addEventListener('input', e => {
+  e.target.classList.remove('bad');
+  const f = form.elements, info = f.name.value && f.phone.value;
+  $('#s1').className = 'done'; $('#s2').className = info ? 'done' : 'on'; $('#s3').className = info ? 'on' : '';
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = form.elements;
+  const checks = [
+    [f.name, f.name.value.trim().length >= 2],
+    [f.phone, cur === 'bd' ? /^(\+?88)?01[3-9]\d{8}$/.test(f.phone.value.replace(/[\s-]/g, '')) : f.phone.value.replace(/\D/g, '').length >= 8],
+    [f.email, !f.email.value || /^\S+@\S+\.\S+$/.test(f.email.value)],
+    [f.from, f.from.value.trim().length >= 4],
+    [f.trx, f.trx.value.trim().length >= 6],
+  ];
+  checks.forEach(([el, ok]) => el.classList.toggle('bad', !ok));
+  $('#agreeErr').style.display = f.agree.checked ? 'none' : 'block';
+  const first = checks.find(([, ok]) => !ok);
+  if (first) { first[0].focus(); return; }
+  if (!f.agree.checked) return;
+  // TODO: send to the academy's order endpoint here.
+  const id = 'MA-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const firstName = f.name.value.trim().split(/\s+/)[0];
+  $('#tLead').textContent = `${firstName}, আপনার পেমেন্টের তথ্য আমাদের কাছে পৌঁছেছে। যাচাই শেষ হলেই হোয়াটসঅ্যাপে জানানো হবে, ইনশাআল্লাহ।`;
+  const rows = [['অর্ডার নম্বর', id], ['কী নিয়েছেন', `${P.title} — ${plan.name}`], ['পরিমাণ', money(plan[cur], cur)], ['পেমেন্ট', `${method.name} · ${f.trx.value.trim().toUpperCase()}`], ['যোগাযোগ', f.phone.value.trim()]];
+  $('#receipt').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  const steps = key === 'ebook'
+    ? ['আমরা পেমেন্ট মিলিয়ে দেখব', 'ডাউনলোড লিংক হোয়াটসঅ্যাপ ও ইমেইলে যাবে', 'অর্ডার নম্বরটি সংরক্ষণ করে রাখুন']
+    : key === 'prebook'
+    ? ['আমরা পেমেন্ট মিলিয়ে দেখব', 'নিশ্চিতকরণ বার্তা হোয়াটসঅ্যাপে যাবে', 'অ্যাপ লঞ্চের দিন আপনার প্রিমিয়াম নিজে থেকে চালু হবে']
+    : ['আমরা পেমেন্ট মিলিয়ে দেখব', 'হোয়াটসঅ্যাপ গ্রুপ ও ক্লাসের লিংক পাঠানো হবে', 'ক্লাসের সময়সূচি জেনে প্রস্তুত থাকুন'];
+  $('#next').innerHTML = steps.map((s, i) => `<div><i>${bn(i + 1)}</i><span>${s}</span></div>`).join('');
+  $('#again').href = location.pathname + location.search;
+  $('#checkout').style.display = 'none'; $('#thanks').style.display = 'block';
+  scrollTo({top: 0, behavior: 'smooth'});
+});
+
+render();
+</script>
+</body>
+</html>
